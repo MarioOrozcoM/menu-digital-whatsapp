@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../lib/format";
+import { CheckoutForm } from "./CheckoutForm";
 import { QuantityStepper } from "./QuantityStepper";
 
 interface Props {
@@ -27,10 +28,10 @@ export function CartDrawer({ open, onClose }: Props) {
         if (event.target === dialogRef.current) onClose();
       }}
       aria-labelledby="titulo-pedido"
-      className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85vh] w-full max-w-none rounded-t-2xl bg-neutral-900 text-neutral-100 backdrop:bg-black/70 sm:mx-auto sm:max-w-xl"
+      className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[90vh] w-full max-w-none overflow-hidden rounded-t-2xl bg-neutral-900 text-neutral-100 backdrop:bg-black/70 sm:mx-auto sm:max-w-xl"
     >
-      <div className="flex max-h-[85vh] flex-col">
-        <div className="flex items-center justify-between border-b border-neutral-800 p-4">
+      <div className="max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-800 bg-neutral-900 p-4">
           <h2 id="titulo-pedido" className="text-xl font-extrabold">Tu pedido</h2>
           <button
             type="button"
@@ -45,7 +46,7 @@ export function CartDrawer({ open, onClose }: Props) {
           <p className="p-6 text-center text-neutral-300">Tu pedido está vacío. Agrega algo del menú.</p>
         ) : (
           <>
-            <ul className="divide-y divide-neutral-800 overflow-y-auto px-4">
+            <ul className="divide-y divide-neutral-800 px-4">
               {items.map(({ product, quantity, note }) => (
                 <li key={product.id} className="py-4">
                   <div className="flex items-baseline justify-between gap-4">
@@ -80,7 +81,7 @@ export function CartDrawer({ open, onClose }: Props) {
                       maxLength={100}
                       onChange={(event) => setNote(product.id, event.target.value)}
                       placeholder="Ej: sin cebolla, bien asada"
-                      className="mt-1 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-white placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-amber-400"
+                      className="mt-1 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-base text-white placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-amber-400"
                     />
                   </label>
                 </li>
@@ -92,6 +93,7 @@ export function CartDrawer({ open, onClose }: Props) {
                 <span>Total</span>
                 <span className="text-amber-400">{formatPrice(total)}</span>
               </div>
+              <p className="mt-1 text-sm text-neutral-400">El domicilio se confirma por WhatsApp.</p>
               <button
                 type="button"
                 onClick={clear}
@@ -100,6 +102,8 @@ export function CartDrawer({ open, onClose }: Props) {
                 Vaciar pedido
               </button>
             </div>
+
+            <CheckoutForm items={items} />
           </>
         )}
       </div>
