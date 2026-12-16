@@ -1,12 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { CartBar } from "./components/CartBar";
+import { CartDrawer } from "./components/CartDrawer";
 import { CategoryTabs } from "./components/CategoryTabs";
 import { ProductCard } from "./components/ProductCard";
 import { CONFIG } from "./config";
+import { useCart } from "./hooks/useCart";
 import { useMenu } from "./hooks/useMenu";
 
 export default function App() {
   const menu = useMenu();
+  const { sync } = useCart();
   const [selected, setSelected] = useState<string | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    if (menu.status === "ready") sync(menu.products);
+  }, [menu, sync]);
 
   const products = menu.status === "ready" ? menu.products : [];
   const categories = [...new Set(products.map((p) => p.category))];
@@ -37,13 +46,16 @@ export default function App() {
       {categories.length > 0 && (
         <>
           <CategoryTabs categories={categories} active={active} onSelect={setSelected} />
-          <main className="mx-auto grid max-w-3xl gap-3 p-4 sm:grid-cols-2">
+          <main className="mx-auto grid max-w-3xl gap-3 p-4 pb-28 sm:grid-cols-2">
             {visible.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </main>
         </>
       )}
+
+      <CartBar onOpen={() => setCartOpen(true)} />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </div>
   );
 }
