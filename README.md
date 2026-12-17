@@ -53,5 +53,7 @@ React, TypeScript, Vite, Tailwind CSS, Vitest, Google Sheets, Netlify y GitHub A
 ### Columnas de la hoja
 `categoria, nombre, descripcion, precio, disponible` (usa `si` o `no` en `disponible`).
 
+<img src="docs/sheet.png" alt="Datos formato en google sheets" width="260">
+
 ## Cómo probar la PWA
 Ejecuta `npm run build` y `npm run preview`; luego revisa la pestaña Application de las DevTools.
